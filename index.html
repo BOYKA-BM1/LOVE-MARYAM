@@ -1567,8 +1567,18 @@
     }
 
     function afterPasswordOk() {
-      // فتح فوري بعد كلمة السر الصحيحة
-      openMain();
+      // صفحة الانتظار + العداد بعد كلمة السر الصحيحة
+      showPhase('phase-wait');
+      updateWaitClock();
+      if (waitTimer) clearInterval(waitTimer);
+      waitTimer = setInterval(function () {
+        var remaining = updateWaitClock();
+        if (remaining <= 0) {
+          clearInterval(waitTimer);
+          waitTimer = null;
+          startCountdown();
+        }
+      }, 1000);
     }
 
     function updateWaitClock() {
