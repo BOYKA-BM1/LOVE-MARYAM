@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#2a1220" />
   <title>Happy Birthday مريم عادل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -30,6 +32,7 @@
       position: absolute; font-size: 22px; opacity: 0.35;
       animation: floatUp linear infinite;
       filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.25));
+      will-change: transform, opacity;
     }
     @keyframes floatUp {
       0% { transform: translateY(110vh) rotate(0deg) scale(0.7); opacity: 0; }
@@ -610,7 +613,23 @@
       font-size: clamp(2.2rem, 9vw, 3.2rem);
       color: var(--pink-soft);
       margin-bottom: 8px;
-      animation: titleGlow 2.8s ease-in-out infinite;
+      position: relative;
+      isolation: isolate;
+      text-shadow: 0 4px 28px rgba(255, 92, 154, 0.6), 0 0 12px rgba(255,150,200,0.45);
+    }
+    /* نفس لمعة العنوان، بس على طبقة مموّهة بتتحرك بالـ opacity (أخف بكتير على الموبايل) */
+    .wait-title .wt-txt { position: relative; z-index: 2; }
+    .wait-title .wt-glow {
+      position: absolute; inset: 0; z-index: 1;
+      color: #ffa8cd;
+      filter: blur(12px);
+      pointer-events: none;
+      animation: glowBreath 2.8s ease-in-out infinite;
+      will-change: opacity;
+    }
+    @keyframes glowBreath {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.95; }
     }
     .wait-sub {
       color: rgba(255,247,251,0.75);
@@ -1024,7 +1043,7 @@
 
   <section class="phase" id="phase-wait">
     <div class="wait-wrap">
-      <h2 class="wait-title">اهدي شويه اي التسرع ده 😂<br>وبتقولي قال بطلتي فضول يا كدابة 🙈</h2>
+      <h2 class="wait-title"><span class="wt-glow" aria-hidden="true">اهدي شويه اي التسرع ده 😂<br>وبتقولي قال بطلتي فضول يا كدابة 🙈</span><span class="wt-txt">اهدي شويه اي التسرع ده 😂<br>وبتقولي قال بطلتي فضول يا كدابة 🙈</span></h2>
       <p class="wait-sub">كلمة السر صح 💕<br>استني العد… المفاجأة قربت</p>
       <div class="wait-grid">
         <div class="wait-box"><span class="wn" id="wd">00</span><span class="wl">يوم</span></div>
@@ -1087,241 +1106,241 @@
         <div class="story-track" id="storyTrack">
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g01.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g01.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">ضحكتكِ بتصلح كل حاجة جوايا</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g02.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g02.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">عيوني مش بتِشبع منكِ أبدًا</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g03.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g03.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">أجمل حاجة حصلتلي في حياتي</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g04.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g04.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">من أول نظرة قلبي وقف عندكِ</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g05.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g05.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">وجودكِ جنبي أمان مش بيتوصف</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g06.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g06.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">بحبكِ أكتر من أي كلام</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g07.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g07.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">كل يوم معاكي عيد جديد</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g08.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g08.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">إنتي نص قلبي التاني</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g09.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g09.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">ضحكتكِ بتخلي يومي أحلى بكتير</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g10.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g10.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">قريبة من قلبي أكتر من نفسي</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g11.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g11.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">يا أجمل دكتورة في الدنيا</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g12.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g12.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">الحمد لله إنكِ جتي في طريقي</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g13.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g13.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">عيونكِ بتقولي كل اللي مش قادر أقوله</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g14.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g14.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">من أول لحظة… لحد آخر عمر</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g15.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g15.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">إنتي اختياري الوحيد دايمًا</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g16.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g16.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">بحلم بيكي وبكل بكرة لينا</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g17.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g17.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">حبكِ ثابت ومش بيتغير</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g18.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g18.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">إنتي أقوى من أي دواء لقلبي</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g19.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g19.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">صوتكِ بيريحني حتى في أصعب الأوقات</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g20.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g20.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">إنتي البيت اللي قلبي بيرجعله</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g21.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g21.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">كل صورة معاكِ ذكرى مش بتتكرر</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g22.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g22.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">مستحيل أنساكِ ولو حاولت</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g23.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g23.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">فرحتي كلها فيكِ</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g24.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g24.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">قلبي بيدوب لما تضحكي قدامي</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g25.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g25.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">قربكِ نعمة ربنا مدّهالي</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g26.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g26.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">بحبكِ من غير تعقيد… ببساطة</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g27.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g27.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">يا قمري اللي بينوّر حياتي</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g28.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g28.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">أجمل سنين عمري كانت معاكي</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g29.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g29.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">بسببكِ بقيت أحسن نسخة من نفسي</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g30.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g30.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">مش هسيبكِ أبدًا</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g31.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g31.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">كل تفصيلة فيكي بتخليني أحبكِ أكتر</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g32.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g32.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">روشتة حبي مكتوبة باسمكِ بس</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g33.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g33.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">دكتورتي المفضلة… ودكتورتي الوحيدة</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g34.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g34.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">قلبي كله عندكِ</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g35.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g35.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">من أول يوم… بقيتي كل حاجة</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g36.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g36.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">كل إصراري كان عشان أوصل لكِ</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g37.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g37.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">إنتي تستاهلي الدنيا كلها</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g38.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g38.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">كل يوم بحبكِ أكتر من امبارح</div>
         </div>
         <div class="story-item left">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g39.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g39.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">خليكِ جنبي للأبد</div>
         </div>
         <div class="story-item right">
           <span class="dot" aria-hidden="true"></span>
-          <div class="story-photo"><img src="g40.jpg" alt="مريم" loading="lazy" /></div>
+          <div class="story-photo"><img src="g40.jpg" alt="مريم" loading="lazy" decoding="async" /></div>
           <button type="button" class="story-msg-btn" aria-label="رسالة">💌</button>
           <div class="story-bubble">مريم… وبس 🧸</div>
         </div>
@@ -1438,7 +1457,7 @@
   </div>
 
   <button type="button" class="music-btn" id="musicBtn" aria-label="موسيقى">🎵</button>
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="none">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
 
@@ -1448,6 +1467,16 @@
     const BIRTHDAY = new Date('2026-12-27T00:00:00').getTime();
     const music = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
+
+    // الأغنية تتحمّل مع أول لمسة، مش مع فتح الصفحة
+    var audioWarm = false;
+    function warmAudio() {
+      if (audioWarm) return;
+      audioWarm = true;
+      try { music.preload = 'auto'; music.load(); } catch (e) {}
+    }
+    window.addEventListener('pointerdown', warmAudio, { once: true, passive: true });
+    window.addEventListener('keydown', warmAudio, { once: true, passive: true });
 
     (function makeFloaters() {
       const box = document.getElementById('floaters');
@@ -1568,6 +1597,7 @@
 
     function afterPasswordOk() {
       // صفحة الانتظار + العداد بعد كلمة السر الصحيحة
+      warmAudio();
       showPhase('phase-wait');
       updateWaitClock();
       if (waitTimer) clearInterval(waitTimer);
@@ -1660,6 +1690,7 @@
       surpriseBurst();
       document.getElementById('main').classList.add('show');
       musicBtn.classList.add('show');
+      warmAudio();
       music.volume = 0.55;
       music.play().catch(function () {});
       updateCountdown();
@@ -1823,18 +1854,29 @@
       var track = document.getElementById('storyTrack');
       if (!items.length) return;
 
-      function updateSkel() {
+      var skelRaf = 0;
+      var lastReveal = -1;
+      function updateSkelNow() {
+        skelRaf = 0;
         if (!track || !reveal) return;
         var rect = track.getBoundingClientRect();
         var vh = window.innerHeight || 1;
+        // المسار خرج من الشاشة؟ مفيش أي شغل
+        if (rect.bottom < -240 || rect.top > vh + 240) return;
         // progress 0..1 as track moves through viewport
         var start = vh * 0.85;
         var end = -rect.height * 0.2;
         var raw = (start - rect.top) / (start - end);
         var p = Math.max(0, Math.min(1, raw));
         // reveal: 100% covered -> 0% (fully visible)
-        var pct = (100 - p * 100).toFixed(1);
+        var pct = Math.round(100 - p * 100);
+        if (pct === lastReveal) return;
+        lastReveal = pct;
         reveal.style.setProperty('--reveal', pct + '%');
+      }
+      function updateSkel() {
+        if (skelRaf) return;
+        skelRaf = requestAnimationFrame(updateSkelNow);
       }
 
       if ('IntersectionObserver' in window) {
